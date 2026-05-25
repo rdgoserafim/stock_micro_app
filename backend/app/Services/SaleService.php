@@ -90,7 +90,11 @@ class SaleService
     {
         DB::transaction(function () use ($id) {
             /** @var Sale $sale */
-            $sale = Sale::with('items')->findOrFail($id);
+            $sale = Sale::withTrashed()->with('items')->lockForUpdate()->findOrFail($id);
+
+            if ($sale->trashed()) {
+                abort(404, 'Venda não encontrada.');
+            }
 
             foreach ($sale->items as $item) {
                 $product = Product::lockForUpdate()->findOrFail($item->product_id);

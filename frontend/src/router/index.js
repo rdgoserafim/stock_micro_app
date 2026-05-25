@@ -46,7 +46,7 @@ router.beforeEach(async (to) => {
     refreshAttempted = true
     try {
       const { data } = await authService.refresh()
-      authStore.setAuth(data.access_token, authStore.user)
+      authStore.setAuth(data.access_token, data.user)
       return true
     } catch {
       // Cookie inválido/ausente — redireciona para login

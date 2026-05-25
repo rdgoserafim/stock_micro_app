@@ -2,9 +2,7 @@ import axios from 'axios'
 
 // Instância separada para as rotas de auth — sem interceptors de bearer/retry
 // para evitar loops e dependências circulares com api.js
-// Deriva a URL base de auth removendo o segmento de versão (/v1, /v2, ...)
-const _apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1'
-const _authBase = _apiUrl.replace(/\/v\d+.*$/, '') || 'http://localhost:8000/api'
+const _authBase = import.meta.env.VITE_AUTH_URL || 'http://localhost:8000/api'
 
 const authAxios = axios.create({
   baseURL: _authBase,

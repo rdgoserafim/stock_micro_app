@@ -24,7 +24,9 @@
           <td>R$ {{ fmt(s.total) }}</td>
           <td :style="{ color: s.lucro >= 0 ? '#03543f' : '#9b1c1c' }">R$ {{ fmt(s.lucro) }}</td>
           <td>
-            <button class="btn btn-danger btn-sm" @click="cancelSale(s.id)">Cancelar</button>
+            <button class="btn btn-danger btn-sm" @click="cancelSale(s.id)" :disabled="cancelling[s.id]">
+              {{ cancelling[s.id] ? 'Cancelando...' : 'Cancelar' }}
+            </button>
           </td>
         </tr>
       </tbody>
@@ -45,11 +47,12 @@ import { ref, onMounted } from 'vue'
 import { saleService } from '../../services/saleService'
 import { useToast } from 'vue-toastification'
 
-const toast   = useToast()
-const sales   = ref([])
-const loading = ref(false)
-const page    = ref(1)
-const meta    = ref({ last_page: 1 })
+const toast      = useToast()
+const sales      = ref([])
+const loading    = ref(false)
+const cancelling = ref({})
+const page       = ref(1)
+const meta       = ref({ last_page: 1 })
 
 async function load() {
   loading.value = true
@@ -66,12 +69,16 @@ async function load() {
 
 async function cancelSale(id) {
   if (!confirm('Tem certeza que deseja cancelar esta venda? O estoque será revertido.')) return
+  if (cancelling.value[id]) return
+  cancelling.value[id] = true
   try {
     await saleService.cancel(id)
     toast.success('Venda cancelada com sucesso!')
     load()
   } catch (err) {
     toast.error(err.message)
+  } finally {
+    delete cancelling.value[id]
   }
 }
 

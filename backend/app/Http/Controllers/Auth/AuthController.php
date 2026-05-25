@@ -118,7 +118,10 @@ class AuthController extends Controller
         $refreshPlain = $this->issueRefreshToken($user->id);
 
         return response()
-            ->json(['access_token' => $accessToken])
+            ->json([
+                'access_token' => $accessToken,
+                'user'         => ['name' => $user->name, 'email' => $user->email],
+            ])
             ->withCookie($this->refreshCookie($refreshPlain));
     }
 
@@ -171,7 +174,7 @@ class AuthController extends Controller
             60 * 24 * self::REFRESH_TOKEN_TTL_DAYS,
             '/',
             null,
-            false,
+            (bool) env('SESSION_SECURE_COOKIE', false),
             true,
             false,
             'Strict'

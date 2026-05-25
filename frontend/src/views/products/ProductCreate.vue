@@ -8,7 +8,7 @@
     <form @submit.prevent="submit">
       <div class="form-group">
         <label>Nome *</label>
-        <input v-model="form.nome" type="text" placeholder="Ex: Notebook Dell" />
+        <input v-model="form.nome" type="text" placeholder="Ex: Notebook Dell" required />
         <small class="error" v-if="errors.nome">{{ errors.nome[0] }}</small>
       </div>
       <div class="form-group">

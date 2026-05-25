@@ -29,9 +29,15 @@ class PurchaseService
     public function create(array $data): Purchase
     {
         return DB::transaction(function () use ($data) {
+            $totalCompra = array_sum(array_map(
+                fn ($item) => (float) $item['preco_unitario'] * (int) $item['quantidade'],
+                $data['produtos']
+            ));
+
             $purchase = Purchase::create([
                 'fornecedor'  => $data['fornecedor'],
                 'data_compra' => now()->toDateString(),
+                'total'       => round($totalCompra, 4),
             ]);
 
             foreach ($data['produtos'] as $item) {

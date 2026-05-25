@@ -70,6 +70,7 @@ body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; color: #333; }
 
 .card { background: #fff; border-radius: 8px; padding: 1.5rem; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
 .card h2 { margin-bottom: 1.2rem; font-size: 1.25rem; }
+.header-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.2rem; }
 
 table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: 0.65rem 0.75rem; border-bottom: 1px solid #e5e7eb; font-size: 0.9rem; }

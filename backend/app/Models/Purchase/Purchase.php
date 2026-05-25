@@ -10,10 +10,12 @@ class Purchase extends Model
     protected $fillable = [
         'fornecedor',
         'data_compra',
+        'total',
     ];
 
     protected $casts = [
         'data_compra' => 'date',
+        'total'       => 'float',
     ];
 
     public function items(): HasMany
